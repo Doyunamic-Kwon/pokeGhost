@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<gpx version="1.1" creator="GhostWalker"
+     xmlns="http://www.topografix.com/GPX/1/1"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+    <wpt lat="37.566502" lon="126.978003">
+        <time>2026-02-27T04:37:29Z</time>
+        <name>Ghost Walker Target</name>
+    </wpt>
+</gpx>

@@ -1,9 +1,11 @@
 from flask import Flask, jsonify, request, render_template
 from models.physics import GhostWalkerPhysics
+from bridge.xcode_injector import XcodeInjector
 import time
 
 app = Flask(__name__, template_folder='../frontend', static_folder='../frontend/static')
 physics_engine = GhostWalkerPhysics()
+xcode_injector = XcodeInjector()
 
 # 현재 상태 (모의 시스템)
 current_state = {
@@ -43,8 +45,8 @@ def move_joystick():
     # 2. Human-like Latency 가져오기
     delay = physics_engine.simulate_human_latency()
     
-    # 여기서 미래에는 Xcode 브릿지로 .gpx 혹은 socket 연결을 통해 좌표를 밀어넣습니다.
-    # trigger_xcode_bridge(new_lat, new_lon)
+    # 3. Xcode Location Simulation으로 연동 (GPX 파일 오버라이트)
+    xcode_injector.update_location(new_lat, new_lon)
 
     return jsonify({
         "status": "success", 
