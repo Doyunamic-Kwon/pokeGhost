@@ -13,6 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let moveInterval = null;
     const UPDATE_RATE_MS = 100; // 백엔드로 전송할 주기
 
+    // --- Keyboard State ---
+    const keysPressed = {};
+
     // --- Nipple.js Joystick Setup ---
     const options = {
         zone: document.getElementById('zone_joystick'),
@@ -125,4 +128,54 @@ document.addEventListener('DOMContentLoaded', () => {
         // 우선은 UI 적으로만 리셋 버튼 클릭 이벤트 명시
         console.log("Recenter clicked");
     });
+
+    // --- Keyboard Support ---
+    window.addEventListener('keydown', (e) => {
+        const key = e.key.toLowerCase();
+        if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(key)) {
+            keysPressed[key] = true;
+            updateMovementFromKeys();
+        }
+    });
+
+    window.addEventListener('keyup', (e) => {
+        const key = e.key.toLowerCase();
+        if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(key)) {
+            keysPressed[key] = false;
+            updateMovementFromKeys();
+        }
+    });
+
+    function updateMovementFromKeys() {
+        let x = 0;
+        let y = 0;
+
+        if (keysPressed['w'] || keysPressed['arrowup']) y += 1;
+        if (keysPressed['s'] || keysPressed['arrowdown']) y -= 1;
+        if (keysPressed['a'] || keysPressed['arrowleft']) x -= 1;
+        if (keysPressed['d'] || keysPressed['arrowright']) x += 1;
+
+        // 조이스틱 입력과 키보드 입력이 겹칠 수 있으나, 가장 최근 입력이 덮어씌움
+        if (x !== 0 || y !== 0) {
+            // 벡터 정규화 (대각선 이동 속도 보정)
+            const length = Math.sqrt(x * x + y * y);
+            currentX = x / length;
+            currentY = y / length;
+
+            if (!isMoving) {
+                isMoving = true;
+                startMoving();
+            }
+        } else {
+            // 입력이 없으면 정지. 
+            // (만약 조이스틱을 아직 누르고 있다면 조이스틱의 move 이벤트가 다시 currentX, Y를 덮어씀)
+            if (isMoving) {
+                isMoving = false;
+                currentX = 0;
+                currentY = 0;
+                stopMoving();
+                sendMoveData(0, 0); // Jittering을 위해 0벡터 서버 전송
+            }
+        }
+    }
 });
