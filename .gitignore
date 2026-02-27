@@ -1,0 +1,12 @@
+# Docs to exclude as requested
+docs/design_guide.md
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# OS
+.DS_Store
