@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ghost Walker - GPS Joystick</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Nipple.js for Virtual Joystick -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/nipplejs/0.10.1/nipplejs.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">Ghost Walker 👻</div>
+            <div class="status-indicator">
+                <span class="dot online"></span> API Connected
+            </div>
+        </header>
+
+        <!-- Dynamic GPS Data Display -->
+        <section class="gps-data">
+            <div class="data-card">
+                <span class="label">Latitude</span>
+                <span class="value" id="lat-display">37.566500</span>
+            </div>
+            <div class="data-card">
+                <span class="label">Longitude</span>
+                <span class="value" id="lon-display">126.978000</span>
+            </div>
+            <div class="data-card small">
+                <span class="label">Latency</span>
+                <span class="value" id="latency-display">0 ms</span>
+            </div>
+        </section>
+
+        <!-- Movement Mode Selector -->
+        <section class="mode-selector">
+            <input type="radio" name="mode" id="mode-walk" value="walk" checked>
+            <label for="mode-walk" class="mode-btn">🚶 Walk</label>
+
+            <input type="radio" name="mode" id="mode-run" value="run">
+            <label for="mode-run" class="mode-btn">🏃 Run</label>
+
+            <input type="radio" name="mode" id="mode-cycle" value="cycle">
+            <label for="mode-cycle" class="mode-btn">🚲 Cycle</label>
+
+            <input type="radio" name="mode" id="mode-car" value="car">
+            <label for="mode-car" class="mode-btn">🚗 Car</label>
+        </section>
+
+        <!-- Joystick Area -->
+        <section class="joystick-wrapper">
+            <div id="zone_joystick"></div>
+        </section>
+        
+        <!-- Action Buttons -->
+        <section class="actions">
+            <button class="action-btn" id="btn-recenter" title="Reset to initial position">
+                🎯 Recenter
+            </button>
+        </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
